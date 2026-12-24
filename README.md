@@ -6,7 +6,7 @@ Bộ mod cho bàn phím **Furycube F75 Ultra** (USB `258A:010C`, firmware V10.06
 
 > **Rủi ro bạn tự chịu.** Nạp firmware có thể làm phím không dùng được nữa, và có thể mất bảo hành. Đây không phải dự án của Furycube.
 
-**Bản trên GitHub không kèm firmware của hãng.** Nếu bạn tải từ đó, đọc [Dùng từ bản GitHub](#dùng-từ-bản-github) trước.
+**Bản trên GitHub có kèm file dump, firmware gốc và bản mod chỉ Caps**, lấy từ bàn phím của tác giả. Muốn tạo từ bàn phím của bạn, đọc [Dùng từ bản GitHub](#dùng-từ-bản-github) trước.
 
 ## Có những mod nào
 
@@ -208,4 +208,4 @@ docs/       ghi chú kỹ thuật, cách tự sửa bản mod
 
 Muốn sửa thời gian chạm/giữ hoặc hiểu cách bản mod hoạt động, đọc [docs/KY-THUAT.md](docs/KY-THUAT.md).
 
-Các file `.bin` và sơ đồ phím của hãng chỉ có ở bản trên máy, không đăng lên GitHub vì thuộc về hãng. Công cụ nạp [sinowisp](https://github.com/karstx/sinowisp) dùng giấy phép MIT, xem `firmware/sinowisp-LICENSE.txt`.
+Firmware gốc trong các file `.bin` thuộc về hãng. Sơ đồ phím của hãng chỉ có ở bản trên máy. Công cụ nạp [sinowisp](https://github.com/karstx/sinowisp) dùng giấy phép MIT, xem `firmware/sinowisp-LICENSE.txt`.

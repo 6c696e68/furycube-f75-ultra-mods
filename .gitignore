@@ -1,5 +1,4 @@
-# Vendor firmware and vendor VIA layout: not ours to publish
-*.bin
+# Vendor VIA layout: not ours to publish
 via/Furycube_Via_F75_Ultra.json
 # Built locally
 firmware/sinowisp
