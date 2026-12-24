@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>Chrome WebHID</string>
+			<key>PayloadIdentifier</key>
+			<string>local.via.f75ultra.chrome</string>
+			<key>PayloadType</key>
+			<string>com.google.Chrome</string>
+			<key>PayloadUUID</key>
+			<string>6530B9E1-5803-45CA-8C61-1D1EA271DB97</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>WebHidAllowDevicesForUrls</key>
+			<array>
+				<dict>
+					<key>devices</key>
+					<array>
+						<dict>
+							<key>product_id</key>
+							<integer>268</integer>
+							<key>vendor_id</key>
+							<integer>9610</integer>
+						</dict>
+					</array>
+					<key>urls</key>
+					<array>
+						<string>https://www.usevia.app</string>
+						<string>https://usevia.app</string>
+					</array>
+				</dict>
+			</array>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Allows usevia.app in Chrome to use keyboard 258A:010C without asking each time.</string>
+	<key>PayloadDisplayName</key>
+	<string>VIA - F75 Ultra auto connect</string>
+	<key>PayloadIdentifier</key>
+	<string>local.via.f75ultra</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadScope</key>
+	<string>User</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>04F48A16-3F6A-4765-B0DD-E6D8116B145D</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

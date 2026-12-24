@@ -1,0 +1,152 @@
+      MSTICK:
+9900  900ff0    mov  DPTR,#0FF0   ; 1 ms clock
+9903  e0        movx A,@DPTR
+9904  04        inc  A
+9905  f0        movx @DPTR,A
+9906  02675b    ljmp 675B        ; original call
+      TICK:
+9909  900ff1    mov  DPTR,#0FF1   ; Caps held alone?
+990C  e0        movx A,@DPTR
+990D  b40116    cjne A,#1,T1
+9910  900ff2    mov  DPTR,#0FF2   
+9913  e0        movx A,@DPTR
+9914  ff        mov  R7,A
+9915  900ff0    mov  DPTR,#0FF0   
+9918  e0        movx A,@DPTR
+9919  c3        clr  C
+991A  9f        subb A,R7
+991B  c3        clr  C
+991C  94c8      subb A,#200       ; hold limit ms
+991E  4006      jc   T1
+9920  900ff1    mov  DPTR,#0FF1   
+9923  7402      mov  A,#02
+9925  f0        movx @DPTR,A
+      T1:
+9926  900ff3    mov  DPTR,#0FF3   ; tap phase
+9929  e0        movx A,@DPTR
+992A  6065      jz   TDONE
+992C  14        dec  A
+992D  fe        mov  R6,A
+992E  6031      jz   TPRESS
+9930  900ff4    mov  DPTR,#0FF4   
+9933  e0        movx A,@DPTR
+9934  ff        mov  R7,A
+9935  900ff0    mov  DPTR,#0FF0   
+9938  e0        movx A,@DPTR
+9939  c3        clr  C
+993A  9f        subb A,R7
+993B  c3        clr  C
+993C  be010f    cjne R6,#1,TGAP
+993F  c3        clr  C
+9940  9464      subb A,#100       ; tap length ms
+9942  404d      jc   TDONE
+9944  a23a      mov  C,27h.2
+9946  92d5      mov  F0,C
+9948  d23a      setb 27h.2       ; key up
+994A  7403      mov  A,#03
+994C  801b      sjmp TSEND
+      TGAP0:
+994E  c3        clr  C
+994F  941e      subb A,#30
+9951  403e      jc   TDONE
+9953  900ff6    mov  DPTR,#0FF6   
+9956  e0        movx A,@DPTR
+9957  ff        mov  R7,A
+9958  e4        clr  A
+9959  f0        movx @DPTR,A
+995A  900ff3    mov  DPTR,#0FF3   
+995D  ef        mov  A,R7
+995E  f0        movx @DPTR,A
+995F  8030      sjmp TDONE
+      TPRESS:
+9961  a23a      mov  C,27h.2
+9963  92d5      mov  F0,C
+9965  c23a      clr  27h.2       ; key down
+9967  7402      mov  A,#02
+      TSEND:
+9969  900ff3    mov  DPTR,#0FF3   
+996C  f0        movx @DPTR,A
+996D  900ff0    mov  DPTR,#0FF0   
+9970  e0        movx A,@DPTR
+9971  900ff4    mov  DPTR,#0FF4   
+9974  f0        movx @DPTR,A
+9975  e4        clr  A
+9976  900ca9    mov  DPTR,#0CA9   
+9979  f0        movx @DPTR,A
+997A  900ca8    mov  DPTR,#0CA8   
+997D  f0        movx @DPTR,A
+997E  900ff5    mov  DPTR,#0FF5   
+9981  e0        movx A,@DPTR
+9982  900ca7    mov  DPTR,#0CA7   
+9985  f0        movx @DPTR,A
+9986  c0d0      push PSW
+9988  12582d    lcall 582D       ; original handler
+998B  d0d0      pop  PSW
+998D  a2d5      mov  C,F0
+998F  923a      mov  27h.2,C
+      TDONE:
+9991  0228d5    ljmp 28D5        ; original scan
+      KEY:
+9994  e4        clr  A           ; original 2 instructions
+9995  f511      mov  11h,A
+9997  900ca8    mov  DPTR,#0CA8   
+999A  e0        movx A,@DPTR
+999B  b4433d    cjne A,#43,NOTLT ; LT(3,key)
+999E  203a16    jb   27h.2,LTREL
+99A1  204d36    jb   29h.5,KRET
+99A4  7401      mov  A,#01
+99A6  900891    mov  DPTR,#0891   ; layer 3 on
+99A9  f0        movx @DPTR,A
+99AA  900ff1    mov  DPTR,#0FF1   
+99AD  f0        movx @DPTR,A
+99AE  900ff0    mov  DPTR,#0FF0   
+99B1  e0        movx A,@DPTR
+99B2  900ff2    mov  DPTR,#0FF2   
+99B5  f0        movx @DPTR,A
+99B6  22        ret
+      LTREL:
+99B7  e4        clr  A
+99B8  900891    mov  DPTR,#0891   ; layer 3 off
+99BB  f0        movx @DPTR,A
+99BC  900ff1    mov  DPTR,#0FF1   
+99BF  e0        movx A,@DPTR
+99C0  ff        mov  R7,A
+99C1  e4        clr  A
+99C2  f0        movx @DPTR,A
+99C3  bf0114    cjne R7,#1,KRET  ; held or used
+99C6  900ca7    mov  DPTR,#0CA7   
+99C9  e0        movx A,@DPTR
+99CA  900ff5    mov  DPTR,#0FF5   
+99CD  f0        movx @DPTR,A
+99CE  900ff3    mov  DPTR,#0FF3   
+99D1  e0        movx A,@DPTR
+99D2  6003      jz   KSET
+99D4  900ff6    mov  DPTR,#0FF6   
+      KSET:
+99D7  7401      mov  A,#01
+99D9  f0        movx @DPTR,A
+      KRET:
+99DA  22        ret
+      NOTLT:
+99DB  6014      jz   KPLAIN
+99DD  54e0      anl  A,#E0
+99DF  7010      jnz  KPLAIN
+99E1  e0        movx A,@DPTR     ; modifier + key
+99E2  30e403    jnb  ACC.4,KLEFT
+99E5  c4        swap A
+99E6  54f0      anl  A,#F0
+      KLEFT:
+99E8  900ca9    mov  DPTR,#0CA9   
+99EB  f0        movx @DPTR,A
+99EC  e4        clr  A
+99ED  900ca8    mov  DPTR,#0CA8   
+99F0  f0        movx @DPTR,A
+      KPLAIN:
+99F1  203a09    jb   27h.2,KGO
+99F4  900ff1    mov  DPTR,#0FF1   
+99F7  e0        movx A,@DPTR
+99F8  b40102    cjne A,#1,KGO
+99FB  04        inc  A           ; Caps was used as a layer
+99FC  f0        movx @DPTR,A
+      KGO:
+99FD  02582d    ljmp 582D

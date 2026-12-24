@@ -1,0 +1,11 @@
+# Vendor firmware and vendor VIA layout: not ours to publish
+*.bin
+via/Furycube_Via_F75_Ultra.json
+# Built locally
+firmware/sinowisp
+tools/keymap
+# Local records
+*.log
+backup/keymap-cua-toi.json
+__pycache__/
+.DS_Store
